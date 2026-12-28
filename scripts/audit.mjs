@@ -1,6 +1,7 @@
 // Verify the Git index, not the potentially different worktree. No network or Git writes.
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
 
 const git = (...args) => execFileSync('git', args, { maxBuffer: 8 * 1024 * 1024 })
 const root = git('rev-parse', '--show-toplevel').toString().trim()
@@ -9,7 +10,7 @@ const files = git('ls-files', '--stage', '-z').toString().split('\0').filter(Boo
 const allowed = [
   /^(?:README\.md|THIRD_PARTY\.md|LICENSE(?:\.md)?|CHANGELOG\.md|CONTRIBUTING\.md|SECURITY\.md|\.gitignore|\.gitattributes|build\.gradle|gradle\.properties|settings\.gradle)$/,
   /^\.github\/(?:workflows\/[\w-]+\.ya?ml|ISSUE_TEMPLATE\/[\w-]+\.(?:ya?ml|md)|[\w-]+\.md)$/,
-  /^(?:docs\/[\w/-]+\.md|docs\/images\/(?:dexboy|dexds|dex3ds)\.png|scripts\/[\w-]+\.(?:ps1|mjs|sh))$/,
+  /^(?:docs\/[\w/-]+\.md|docs\/images\/(?:dexboy|dexds|dex3ds|yellow-dexboy|blue-dexds|purple-dex3ds|creative-(?:dexboy|dexds|dex3ds|bags)|bag-(?:emerald|black|moon)|controls-(?:ds|3ds)|engine-(?:gba|ds|3ds)|azahar|floating-display)\.png|scripts\/[\w-]+\.(?:ps1|mjs|sh))$/,
   /^native\/(?:Cargo\.(?:toml|lock)|src\/[\w/-]+\.rs)$/,
   /^src\/(?:main|test)\/java\/[\w/-]+\.java$/,
   /^src\/main\/resources\/(?:[\w.-]+\.json|data\/cobblegames\/recipe\/console_dye\.json|assets\/cobblegames\/[\w./-]+\.(?:json|png|ogg|txt))$/,
@@ -67,7 +68,13 @@ for (let offset = 0; offset < safe.length; offset += 16) {
     }
     const text = data.toString('utf8').replace(/^\uFEFF/, '')
     if (text.includes('\0') || text.includes('\uFFFD')) fail(file, 'unexpected binary file or encoding')
-    for (const [reason, rule] of privateText) if (rule.test(text)) fail(file, reason)
+    // This exact collection contains upstream copyright contacts which must be preserved.
+    const reviewedNotices = file === 'tools/licenses/dependencies.txt' &&
+      createHash('sha256').update(data).digest('hex') === 'f5949867d15f09a52afdd456682773d747a556d4fa61065d6cbf5b51be018237'
+    for (const [reason, rule] of privateText) {
+      if (reason === 'email address' && reviewedNotices) continue
+      if (rule.test(text)) fail(file, reason)
+    }
     if (file.endsWith('.json')) {
       try { JSON.parse(text) } catch { fail(file, 'invalid JSON') }
     }

@@ -7,13 +7,13 @@ import static io.github.extremestonegg.cobbleverse.CoreOptions.*;
 final class CtrOptions {
     static CoreOptions load(Path root){return CoreOptions.load(root,Engine.CTR);}
     static final Choice[] ROWS={
-        option("graphics_api","Renderizador","Vulkan usa o motor 3DS 0.0.25. Se a GPU não iniciar, o motor tenta OpenGL. O Minecraft mantém o renderizador dele.","Vulkan|OpenGL","Vulkan|OpenGL").restart(),
-        option("resolution_factor","Resolução interna","Renderiza as duas telas em 1×, 2× ou 3×. O 3D fica mais nítido. 1× consome menos GPU.","1|2|3","100%|200%|300%"),
-        toggle("async_shader_compilation","Shaders assíncronos","Só no Vulkan. Compila durante a partida. Alguns efeitos podem aparecer com atraso ao entrar em uma área nova.",true).restart(),
-        toggle("async_presentation","Apresentação assíncrona","Só no Vulkan. Prepara o próximo quadro em paralelo. Pode acrescentar um quadro de atraso aos controles.",true).restart(),
-        toggle("async_custom_loading","Texturas assíncronas","Carrega pacotes de texturas personalizadas em segundo plano quando estão ativos.",true).restart(),
-        option("texture_filter","Filtro de textura","Suaviza texturas em 3D. Os filtros mais complexos podem reduzir o desempenho.",
-                "none|Bicubic|ScaleForce|xBRZ freescale|MMPX|Anime4K","Nenhum|Bicúbico|ScaleForce|xBRZ|MMPX|Anime4K"),
+        option("graphics_api","Renderer","If Vulkan cannot start, the 3DS engine tries OpenGL. Minecraft keeps its own renderer.","Vulkan|OpenGL","Vulkan|OpenGL").restart(),
+        option("resolution_factor","Internal resolution","Render both screens at 1x, 2x or 3x. Higher scales sharpen 3D geometry and increase GPU load.","1|2|3","100%|200%|300%"),
+        toggle("async_shader_compilation","Async shader compilation","Vulkan only. Compiles while playing. Some effects may appear late in a new area.",true).restart(),
+        toggle("async_presentation","Async presentation","Vulkan only. Prepares the next frame in parallel. This can add one frame of input latency.",true).restart(),
+        toggle("async_custom_loading","Async texture loading","Load custom textures in the background when enabled.",true).restart(),
+        option("texture_filter","Texture filter","Smooth 3D textures. More complex filters can reduce performance.",
+                "none|Bicubic|ScaleForce|xBRZ freescale|MMPX|Anime4K","None|Bicubic|ScaleForce|xBRZ|MMPX|Anime4K"),
         option("texture_sampling","Amostragem","Original segue o jogo. Nearest mantém pixels nítidos e linear suaviza bordas.",
                 "GameControlled|NearestNeighbor|Linear","Original|Nearest|Linear"),
         toggle("use_disk_shader_cache","Cache de shaders","Reutiliza shaders entre partidas para reduzir engasgos.",true).restart(),

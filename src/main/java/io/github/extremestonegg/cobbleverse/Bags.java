@@ -47,10 +47,10 @@ final class Bags {
         var server=player.getServer();
         if(server==null||!player.isAlive()||player.isSpectator()||player.currentScreenHandler!=player.playerScreenHandler)return;
         if(source==null||!server.isSingleplayer()||!server.isHost(player.getGameProfile())){
-            player.sendMessage(Text.literal("As mochilas exigem uma partida local."),true);return;
+            player.sendMessage(Text.literal("Bags require a local game."),true);return;
         }
         var access=source.open(player,game);
-        if(access==null){player.sendMessage(Text.literal("Abra "+label(game)+" e chegue ao mapa para usar a mochila."),true);return;}
+        if(access==null){player.sendMessage(Text.literal("Start "+label(game)+" and reach the map before using this bag."),true);return;}
         var opened=player.openHandledScreen(new ExtendedScreenHandlerFactory<Integer>(){
             @Override public Text getDisplayName(){return ITEMS.get(game).getName();}
             @Override public Integer getScreenOpeningData(ServerPlayerEntity p){return game.ordinal();}

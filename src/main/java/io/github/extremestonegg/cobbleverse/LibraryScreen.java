@@ -32,7 +32,7 @@ final class LibraryScreen extends Screen {
     private boolean draggingBar;
     private Tile[] rowButtons;
     private LibraryScreen(Screen parent,Path root){
-        super(Text.literal("Dex Games • Meus jogos"));
+        super(Text.literal("Dex Games • My games"));
         this.parent=parent;library=new RomLibrary(root);
         for(var g:GAMES)entries.set(g.ordinal(),new Entry(State.CHECKING,"Conferindo a biblioteca…",0));
     }
@@ -154,16 +154,16 @@ final class LibraryScreen extends Screen {
                 c.drawText(textRenderer,"3DS",getX()+14,getY()+6,MINT,false);
             }
         });
-        addDrawableChild(new Tile(left+w-158,bottom,72,20,"Motores",b->client.setScreen(new Options(this))){
+        addDrawableChild(new Tile(left+w-158,bottom,72,20,"Engines",b->client.setScreen(new Options(this))){
             public void renderWidget(DrawContext c,int mx,int my,float delta){
                 panel(c,getX(),getY(),72,20,isSelected()?WHITE:MINT,0xff244447);
-                c.drawText(textRenderer,"Motores",getX()+(72-textRenderer.getWidth("Motores"))/2,getY()+6,MINT,false);
+                c.drawText(textRenderer,"Engines",getX()+(72-textRenderer.getWidth("Engines"))/2,getY()+6,MINT,false);
             }
         });
-        addDrawableChild(new Tile(left+w-81,bottom,72,20,"Voltar",b->close()){
+        addDrawableChild(new Tile(left+w-81,bottom,72,20,"Back",b->close()){
             public void renderWidget(DrawContext c,int mx,int my,float delta){
                 panel(c,getX(),getY(),72,20,isSelected()?MINT:LINE,PANEL);
-                c.drawText(textRenderer,"Voltar",getX()+(72-textRenderer.getWidth("Voltar"))/2,getY()+6,WHITE,false);
+                c.drawText(textRenderer,"Back",getX()+(72-textRenderer.getWidth("Back"))/2,getY()+6,WHITE,false);
             }
         });
         if(!scanned){
@@ -219,7 +219,7 @@ final class LibraryScreen extends Screen {
         c.fill(0,0,width,height,0x9b09101a);
         panel(c,left,top,w,103+rows*rowHeight,LINE,BACK);
         cart(c,left+12,top+10,MINT,true);
-        c.drawText(textRenderer,"§lMEUS JOGOS",left+31,top+12,WHITE,false);
+        c.drawText(textRenderer,"§lMY GAMES",left+31,top+12,WHITE,false);
         int n=0;
         for(var g:GAMES)if(entries.get(g.ordinal()).loaded())n++;
         String count=n+" / "+GAMES.length+" ROMs";
@@ -390,7 +390,7 @@ final class LibraryScreen extends Screen {
             button(0,"Jogo 3DS",b->choose(false,null));
             button(1,"Update .cia",b->choose(true,null));
             button(2,"Pasta",b->folder());
-            button(3,"Voltar",b->close());
+            button(3,"Back",b->close());
         }
         private void selector(CtrGame game,int row,boolean patch){
             int col=patch?x+w-92:x+w-178;
@@ -440,7 +440,7 @@ final class LibraryScreen extends Screen {
         private final Tile[] minus=new Tile[ROWS],plus=new Tile[ROWS],value=new Tile[ROWS];
         private final Path root;
         Advanced(Options parent){
-            super(Text.literal("Dex Games • Ajustes avançados"));
+            super(Text.literal("Dex Games • Advanced settings"));
             this.parent=parent;
             engine=parent.ctr?CoreOptions.Engine.CTR:parent.ds?CoreOptions.Engine.DS:CoreOptions.Engine.GBA;
             root=parent.library.library.root;
@@ -507,11 +507,11 @@ final class LibraryScreen extends Screen {
                     var bridge=view.session.bridge;
                     bridge.set(DsBridge.OPTIONS,bridge.get(DsBridge.OPTIONS)+1);running=true;
                 }
-                status=running && view.restartPending?"Salvo. O motor reinicia ao voltar ao mundo.":
-                        restart?"Salvo. Ajustes com * entram na próxima abertura do motor.":
-                        running?"Salvo e enviado ao motor ativo.":"Ajustes salvos.";
+                status=running && view.restartPending?"Saved. Return to the world to restart this engine.":
+                        restart?"Saved. Settings marked * apply at next launch.":
+                        running?"Saved and sent to the active engine.":"Settings saved.";
                 sync();
-            }catch(IOException e){status="Falha ao salvar. Verifique a pasta do motor.";}
+            }catch(IOException e){status="Failed to save. Check the engine folder.";}
         }
         @Override public boolean mouseScrolled(double mx,double my,double horizontal,double v){
             if(v==0)return false;
@@ -533,38 +533,38 @@ final class LibraryScreen extends Screen {
                 plus[i]=button(x+w-32,b,20,"+",()->change(row,1));
             }
             int span=(w-26)/3;
-            button(x+9,y+205,span,"Restaurar",()->{options.reset();status="";sync();});
-            button(x+13+span,y+205,span,"Voltar",this::close);
-            apply=button(x+17+span*2,y+205,span,"Aplicar",this::save);
+            button(x+9,y+205,span,"Defaults",()->{options.reset();status="";sync();});
+            button(x+13+span,y+205,span,"Back",this::close);
+            apply=button(x+17+span*2,y+205,span,"Apply",this::save);
             sync();
         }
         @Override public void renderBackground(DrawContext c,int mx,int my,float d){
             super.renderBackground(c,mx,my,d);
             c.fill(0,0,width,height,0x9b09101a);
             panel(c,x,y,w,232,LINE,BACK);
-            c.drawText(textRenderer,"§l"+engine.title+"  §r•  Avançado",x+12,y+11,MINT,false);
+            c.drawText(textRenderer,"§l"+engine.title+"  §r•  Advanced",x+12,y+11,MINT,false);
             if(pages()>1){
                 String counter=(page+1)+" / "+pages();
                 c.drawText(textRenderer,counter,x+w-51-textRenderer.getWidth(counter)/2,y+11,WHITE,false);
             }
-            String guide=engine==CoreOptions.Engine.GBA?"Os ajustes com * entram na próxima abertura.":
-                    "Opções com * reiniciam o motor ao voltar ao mundo.";
+            String guide=engine==CoreOptions.Engine.GBA?"Settings marked * take effect on next launch.":
+                    "Settings marked * restart the engine on return to the world.";
             for(int i=0;i<ROWS&&page*ROWS+i<options.size();i++){
                 int index=page*ROWS+i,row=y+30+i*23;
                 boolean over=mx>=x+10 && mx<x+w-10 && my>=row-1 && my<row+19;
                 var option=options.row(index);
-                if(over)guide=value[i].active?option.help():video25?"Selecione Vulkan para ativar este ajuste.":
-                        "Este ajuste requer a versão 0.0.25 do motor 3DS.";
+                if(over)guide=value[i].active?option.help():video25?"Select Vulkan to enable this setting.":
+                        "This setting requires the updated 3DS engine.";
                 c.fill(x+9,row-1,x+w-9,row+19,over?0xff294655:PANEL);
                 String label=option.name()+(option.boot()?" *":"");
                 c.drawText(textRenderer,textRenderer.trimToWidth(label,w-163),x+15,row+5,WHITE,false);
             }
             int line=y+170;
             if(!status.isEmpty()){
-                c.drawText(textRenderer,textRenderer.trimToWidth(status,w-24),x+12,line,status.startsWith("Falha")?CORAL:MINT,false);
+                c.drawText(textRenderer,textRenderer.trimToWidth(status,w-24),x+12,line,status.startsWith("Failed")?CORAL:MINT,false);
                 line+=11;
             }else if(apply.active){
-                c.drawText(textRenderer,"Alterações pendentes. Aplicar salva este motor.",x+12,line,AMBER,false);
+                c.drawText(textRenderer,"Unsaved changes. Apply saves this engine.",x+12,line,AMBER,false);
                 line+=11;
             }
             for(var s:textRenderer.wrapLines(Text.literal(guide),w-25)){
@@ -586,8 +586,8 @@ final class LibraryScreen extends Screen {
         private void select(int which){
             ds=which==1;ctr=which==2;
             for(int i=0;i<4;i++){
-                minus[i].setMessage(Text.literal("Diminuir "+name(i)));
-                plus[i].setMessage(Text.literal("Aumentar "+name(i)));
+                minus[i].setMessage(Text.literal("Decrease "+name(i)));
+                plus[i].setMessage(Text.literal("Increase "+name(i)));
             }
         }
         private void apply(){
@@ -597,30 +597,30 @@ final class LibraryScreen extends Screen {
                 failure=null;
                 appliedAt=System.nanoTime();
                 apply.active=false;
-            }catch(IOException ex){failure="Falha ao salvar os ajustes. Verifique a pasta do mod e tente de novo.";}
+            }catch(IOException ex){failure="Could not save settings. Check the mod folder and try again.";}
         }
         private String name(int i){
             return switch(i){
                 case 0->"Volume";
-                case 1->"Fluidez";
-                case 2->ctr?"Analógico":ds?"Resolução 3D":"Escala de pixels";
-                default->"Filtro";
+                case 1->"Frame rate";
+                case 2->ctr?"Circle Pad":ds?"3D resolution":"Pixel scale";
+                default->"Filter";
             };
         }
         private static final String[] GUIDE={
-                "Ajusta apenas o som deste aparelho.",
-                "Acima da taxa do jogo, mistura quadros. Pode gerar rastros. Depende dos FPS do Minecraft.",
-                "A tela 2D do GBA é nativa. Use 200% com Pixel para ampliar com Scale2x.",
-                "Pixel, Suave, LCD, Quente e Cinza só afetam a imagem do jogo, sem alterar o Minecraft."};
-        Options(LibraryScreen parent){super(Text.literal("Dex Games • Motores"));library=parent;}
+                "Only affects audio on this device.",
+                "Above the game frame rate, blending may leave trails. Output depends on Minecraft FPS.",
+                "GBA runs at native resolution. Choose 200% and Pixel to enable Scale2x.",
+                "Pixel, Soft, LCD, Warm and Gray affect the game display only."};
+        Options(LibraryScreen parent){super(Text.literal("Dex Games • Engines"));library=parent;}
         private EngineSettings.Profile current(){return ctr?three:ds?dualScreen:gameBoy;}
         private String value(int i){
             var p=current();
             return switch(i){
                 case 0->p.volume()+"%";
-                case 1->p.frames()==0?"Nativa":p.frames()<0?"Livre":p.frames()+" FPS";
+                case 1->p.frames()==0?"Native":p.frames()<0?"Uncapped":p.frames()+" FPS";
                 case 2->(ctr?p.stick():p.scale())+"%";
-                default->switch(p.filter()){case PIXEL->"Pixel"; case SOFT->"Suave";case LCD->"LCD";case WARM->"Quente";case GRAY->"Cinza";};
+                default->switch(p.filter()){case PIXEL->"Pixel"; case SOFT->"Soft";case LCD->"LCD";case WARM->"Warm";case GRAY->"Gray";};
             };
         }
         private static int next(int value,int amount,int... choices){
@@ -665,11 +665,11 @@ final class LibraryScreen extends Screen {
                 minus[i]=button(x+w-145,ty,21,"−",3,b->change(n,-1));
                 plus[i]=button(x+w-33,ty,21,"+",3,b->change(n,1));
             }
-            advanced=button(x+w-150,y+5,82,"Avançado",3,b->client.setScreen(new Advanced(this)));
+            advanced=button(x+w-150,y+5,82,"Advanced",3,b->client.setScreen(new Advanced(this)));
             select(ctr?2:ds?1:0);
-            button(x+9,y+205,span,"Restaurar",3,b->change(4,0));
-            button(x+13+span,y+205,span,"Meus jogos",3,b->close());
-            apply=button(x+17+2*span,y+205,span,"Aplicar",4,b->apply());
+            button(x+9,y+205,span,"Defaults",3,b->change(4,0));
+            button(x+13+span,y+205,span,"My games",3,b->close());
+            apply=button(x+17+2*span,y+205,span,"Apply",4,b->apply());
             apply.active=dirty();
         }
         @Override public void renderBackground(DrawContext c,int mx,int my,float delta){
@@ -677,15 +677,15 @@ final class LibraryScreen extends Screen {
             c.fill(0,0,width,height,0x9b09101a);
             panel(c,x,y,w,234,LINE,BACK);
             cart(c,x+12,y+8,MINT,false);
-            c.drawText(textRenderer,"§lMOTORES",x+31,y+11,WHITE,false);
+            c.drawText(textRenderer,"§lENGINES",x+31,y+11,WHITE,false);
             String device=ctr?"Dex3DS":ds?"DexDS":"DexBoy";
             c.drawText(textRenderer,device,x+w-11-textRenderer.getWidth(device),y+11,MINT,false);
-            String guide=ctr?"Em Avançado, escolha Vulkan ou OpenGL e ajuste os shaders e a resolução interna. Alt + 1 mostra o renderizador em uso.":ds?"100% usa menos recursos. A resolução 3D não altera os sprites 2D.":"A escala e o filtro afetam apenas o jogo.";
-            if(current().frames()!=0)guide="Interpolação de vídeo ativa. A taxa original do jogo e o som permanecem iguais.";
+            String guide=ctr?"Open Advanced to choose Vulkan or OpenGL, shaders and internal resolution. Alt + 1 shows the active renderer.":ds?"100% is the lightest setting. 3D resolution leaves 2D sprites unchanged.":"Scaling and filtering affect the game display only.";
+            if(current().frames()!=0)guide="Frame blending is active. Game speed and audio timing stay the same.";
             for(int i=0;i<4;i++){
                 int ty=y+59+i*26;
                 boolean hover=mx>=x+9 && mx<x+w-9 && my>=ty-2 && my<ty+22;
-                if(hover)guide=i==2 && ctr?"Ajusta o alcance do analógico pelo WASD. O direcional digital continua disponível.":i==2 && ds?"O cenário 3D é renderizado a "+(256*current().scale()/100)+" × "+(192*current().scale()/100)+". Aplicar reinicia só o vídeo.":GUIDE[i];
+                if(hover)guide=i==2 && ctr?"Adjust Circle Pad range for WASD. The digital pad remains available.":i==2 && ds?"3D scenes render at "+(256*current().scale()/100)+" × "+(192*current().scale()/100)+". Apply restarts video only.":GUIDE[i];
                 panel(c,x+9,ty-2,w-18,24,hover?MINT:LINE,PANEL);
                 c.drawText(textRenderer,name(i),x+17,ty+6,WHITE,false);
                 String label=value(i);
@@ -694,9 +694,9 @@ final class LibraryScreen extends Screen {
             int lineY=y+166;
             if(failure==null && (dirty() || appliedAt!=0)){
                 boolean waiting=DsView.current!=null && DsView.current.session.ctr==null && DsView.current.session.bridge.get(DsBridge.SCALE)!=EngineSettings.ds.scale()/100;
-                String status=dirty()?"Aplicar salva os três aparelhos. Sair descarta as alterações.":
-                        !waiting?"Ajustes aplicados.":System.nanoTime()-appliedAt<5_000_000_000L?
-                        "Reiniciando vídeo do DS…":"O DS ainda não confirmou a nova resolução.";
+                String status=dirty()?"Apply saves all devices. Leaving discards changes.":
+                        !waiting?"Settings applied.":System.nanoTime()-appliedAt<5_000_000_000L?
+                        "Restarting DS video…":"Waiting for DS resolution confirmation.";
                 c.drawText(textRenderer,textRenderer.trimToWidth(status,w-24),x+12,lineY,dirty() || waiting?AMBER:MINT,false);
                 lineY+=11;
             }

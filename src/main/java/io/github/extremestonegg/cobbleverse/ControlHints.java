@@ -90,7 +90,7 @@ final class ControlHints {
         m.push();
         m.translate(c.getScaledWindowWidth()/2 - 31, c.getScaledWindowHeight()/2 + 18, 0);
         mouse(c, 8, 3, true, false);
-        c.drawText(font, "Jogar", 27, 8, WHITE, true);
+        c.drawText(font, "Play", 27, 8, WHITE, true);
         m.pop();
     }
 
@@ -122,7 +122,7 @@ final class ControlHints {
         key(c,f,0,14,12,"A",(mask&32)!=0);
         key(c,f,13,14,12,"S",(mask&128)!=0);
         key(c,f,26,14,12,"D",(mask&16)!=0);
-        c.drawText(f,"Mover",44,17,WHITE,true);
+        c.drawText(f,"Move",44,17,WHITE,true);
         mouse(c,1,34,false,touch?pen:(mask&1)!=0);
         if(touch){
             stylus(c,20,35,pen);
@@ -142,20 +142,20 @@ final class ControlHints {
         c.drawText(f,"L",21,80,WHITE,true);
         key(c,f,39,77,15,"3",(mask&256)!=0);
         c.drawText(f,"R",59,80,WHITE,true);
-        key(c,f,1,96,40,"Espaço",(mask&8)!=0);
+        key(c,f,1,96,40,"Space",(mask&8)!=0);
         c.drawText(f,"Start",46,99,WHITE,true);
         key(c,f,1,113,32,portable?"Tab":"Shift",(mask&4)!=0);
         c.drawText(f,"Select",38,116,WHITE,true);
         if(portable){
-            key(c,f,1,132,32,"Roda",false);
+            key(c,f,1,132,32,"Wheel",false);
             c.drawText(f,"Zoom",38,135,WHITE,true);
             key(c,f,1,149,29,"Shift",shift);
-            c.drawText(f,"+ roda",34,152,WHITE,true);
-            c.drawText(f,"Inclinar",2,166,MINT,true);
+            c.drawText(f,"+ wheel",34,152,WHITE,true);
+            c.drawText(f,"Tilt",2,166,MINT,true);
         }
         int y=portable?184:133;
         key(c,f,1,y,28,"Esc",false);
-        c.drawText(f,portable?"Menu":"Sair",34,y+3,WHITE,true);
+        c.drawText(f,portable?"Menu":"Exit",34,y+3,WHITE,true);
         m.pop();
     }
 
@@ -174,12 +174,12 @@ final class ControlHints {
         key(c,font,9,18,12,"A",(mask & 32)!=0);
         key(c,font,22,18,12,"S",(mask & 128)!=0);
         key(c,font,35,18,12,"D",(mask & 16)!=0);
-        c.drawText(font,"Mover",53,14,WHITE,true);
+        c.drawText(font,"Move",53,14,WHITE,true);
         mouse(c,97,8,false,(mask & 1)!=0);
         c.drawText(font,"A",114,14,MINT,true);
         mouse(c,128,8,true,(mask & 2)!=0);
         c.drawText(font,"B",145,14,ROSE,true);
-        key(c,font,166,11,40,"Espaço",(mask & 8)!=0);
+        key(c,font,166,11,40,"Space",(mask & 8)!=0);
         c.drawText(font,"Start",211,14,WHITE,true);
         key(c,font,252,11,30,"Shift",(mask & 4)!=0);
         c.drawText(font,"Select",287,14,WHITE,true);
@@ -187,7 +187,7 @@ final class ControlHints {
         key(c,font,346,11,11,"E",(mask & 256)!=0);
         c.drawText(font,"L/R",361,14,WHITE,true);
         key(c,font,388,11,27,"Esc",false);
-        c.drawText(font,"Sair",420,14,WHITE,true);
+        c.drawText(font,"Exit",420,14,WHITE,true);
         m.pop();
     }
 }

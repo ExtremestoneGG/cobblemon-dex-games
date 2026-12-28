@@ -3,7 +3,7 @@ plugins {
     id 'fabric-loom' version '1.7.4'
 }
 group = 'io.github.extremestonegg'
-version = '0.0.25-alpha'
+version = '1.0.0-beta.1'
 base { archivesName = 'dexgames' }
 repositories {
     mavenCentral()

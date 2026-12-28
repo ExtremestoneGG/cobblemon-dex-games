@@ -10,7 +10,8 @@ Dex Games is an independent community project by **ExtremestoneGG**. The [MIT li
 | [azahar-dex.inc](tools/azahar-dex.inc) | Local integration fragment. Its source header specifies [GPL-2.0-or-later](tools/licenses/desmume.txt). When combined with Azahar, use the GPLv3 option. |
 | [azahar-vk.inc](tools/azahar-vk.inc) and [azahar-video.mjs](tools/azahar-video.mjs) | Off-screen Vulkan integration and patch script for the Azahar libretro port. [GPL-3.0-or-later](tools/licenses/azahar.txt). The script contains matching source excerpts from the pinned upstream revision. |
 | [Portable sounds](src/main/resources/assets/cobblegames/sounds/portable) | Eight UI sound effects from [Kenney, Interface Sounds 1.0](https://kenney.nl/assets/interface-sounds). [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The original [notice](src/main/resources/assets/cobblegames/sounds/portable/kenney-license.txt) is included. |
-| [Screenshots](docs/images) | In-game views of the mod in Minecraft with Cobblemon installed. They illustrate the project. Minecraft visuals remain the property of their respective owners. |
+| [Screenshots](docs/images) | In-game views of the mod in Minecraft with Cobblemon installed. They illustrate the project. Minecraft and Cobblemon visuals belong to their respective owners. The screenshots include inventory sprites rendered by the installed mods. |
+| [Additional component notices](tools/licenses/dependencies.txt) | Upstream attributions, Rust crates and pinned Azahar submodule sources for Beta 1. Included in the JAR. |
 | [License texts](tools/licenses) | Upstream license notices are reproduced under their own terms. |
 
 ## External engines and runtime components
@@ -33,8 +34,10 @@ The repository contains integration source and version references. It does not c
 - [JNA](https://github.com/java-native-access/jna) and [LWJGL](https://github.com/LWJGL/lwjgl3) provide native interop. [jni-rs](https://github.com/jni-rs/jni-rs) connects Rust and Java. See [Cargo.lock](native/Cargo.lock) for dependencies.
 - [Mega Showdown](https://modrinth.com/mod/cobblemon-mega-showdown), [Complete Cobblemon Collection](https://modrinth.com/version/rWyUftCW) and [VulkanMod](https://modrinth.com/mod/vulkanmod) were used for optional compatibility tests. None is bundled here.
 
-## Before sharing a binary
+## Beta 1 binary and corresponding source
 
-The published repository is source-only. An all-in-one build can contain native engines, a .NET runtime and a helper with their own licenses. Review the actual build and its dependencies. Preserve license texts, copyright notices, modifications and the corresponding source and build instructions required by each component. A link to the unmodified upstream project alone will not describe local patches. Do not present the combined package as MIT-only.
+Git contains source and documentation. The [Beta 1 release](https://github.com/ExtremestoneGG/cobblemon-dex-games/releases/tag/v1.0.0-beta.1) distributes the Windows x64 JAR separately. The same release provides core sources, notices and checksums. The [tagged source](https://github.com/ExtremestoneGG/cobblemon-dex-games/tree/v1.0.0-beta.1) contains the mod, helper, scripts and Azahar patches. See [BUILD.md](docs/BUILD.md) for the exact procedure. The pinned upstream links above include the corresponding [PKHeX.Core source download](https://github.com/kwsch/PKHeX/archive/2a98ea6c4effad00c8db8100ebc4505e0fa2ae34.zip) and the .NET release. Azahar has local changes to its video, input and data interfaces. mGBA and DeSmuME use the upstream source with the build options in scripts/build.ps1.
+
+Redistributors should check the components they actually ship. An all-in-one build can contain native engines, a .NET runtime and a helper with their own licenses. Review the actual build and its dependencies. Preserve license texts, copyright notices, modifications and the corresponding source and build instructions required by each component. A link to the unmodified upstream project alone will not describe local patches. Do not present the combined package as MIT-only.
 
 Nintendo, The Pokémon Company, Game Freak, Creatures, Mojang, Microsoft and the upstream teams do not sponsor or endorse this project. No Nintendo games, game updates, firmware, keys, extracted game graphics or game audio are supplied here.

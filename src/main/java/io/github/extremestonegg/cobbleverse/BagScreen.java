@@ -72,13 +72,13 @@ final class BagScreen extends HandledScreen<BagHandler> {
         int status=handler.state.get();
         if(status==READY||status==EMPTY)return;
         String line=switch(status){
-            case LOADING->"Abrindo mochila"+".".repeat((int)(System.currentTimeMillis()/300%4));
-            case MAP->"Volte ao mapa do jogo";
-            case BUSY->"Guardando alterações…";
-            case FULL->"Sem espaço para a pilha";
-            case UNKNOWN->"Item sem equivalente";
-            case REFUSED->"Confira o espaço na mochila";
-            case OFFLINE->"Mochila indisponível";
+            case LOADING->"Opening bag"+".".repeat((int)(System.currentTimeMillis()/300%4));
+            case MAP->"Return to the game map";
+            case BUSY->"Saving changes…";
+            case FULL->"No room for this stack";
+            case UNKNOWN->"Unsupported item";
+            case REFUSED->"Check the available bag space";
+            case OFFLINE->"Bag unavailable";
             default->"";
         };
         int half=textRenderer.getWidth(line)/2+6;
@@ -88,6 +88,6 @@ final class BagScreen extends HandledScreen<BagHandler> {
     @Override public void render(DrawContext c,int mx,int my,float tick){
         super.render(c,mx,my,tick);
         drawMouseoverTooltip(c,mx,my);
-        for(int i=0;i<2;i++)if(inside(mx,my,i))c.drawTooltip(textRenderer,Text.literal(i==0?"Página anterior":"Próxima página"),mx,my);
+        for(int i=0;i<2;i++)if(inside(mx,my,i))c.drawTooltip(textRenderer,Text.literal(i==0?"Previous page":"Next page"),mx,my);
     }
 }

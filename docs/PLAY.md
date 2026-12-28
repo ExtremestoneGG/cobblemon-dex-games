@@ -1,6 +1,6 @@
 # Playing and testing
 
-[Home](../README.md) · [Build instructions](BUILD.md) · [Report a problem](https://github.com/ExtremestoneGG/cobblemon-dex-games/issues/new/choose)
+[Home](../README.md) · [Screenshot tour](GALLERY.md) · [Build instructions](BUILD.md) · [Report a problem](https://github.com/ExtremestoneGG/cobblemon-dex-games/issues/new/choose)
 
 Use a disposable world and a backup of the **entire** game profile. Test with single-player first. Keep native game saves as well as mod checkpoints. Checkpoints may depend on the exact emulator revision.
 
@@ -40,7 +40,10 @@ The five GBA profiles include English Ruby and Sapphire revisions and specific B
 | Left mouse on the lower display | Tap or drag with the stylus. Middle mouse acts as A and right mouse as B. |
 | E / Q on a dual-screen device | X / Y |
 | 1 / 3 on a dual-screen device | L / R |
-| Enter / Tab | Start / Select |
+| C / X | A / B. Use Z to toggle 2× speed with muted game audio. |
+| Q / E on DexBoy | L / R |
+| Space or Enter | Start |
+| Shift | Select on DexBoy and on dual-screen projections. Use Tab for Select on a dual-screen handheld. |
 | Wheel in handheld mode | Adjust zoom. Shift + wheel adjusts the hinge on dual-screen devices. |
 | Esc | Return from handheld play to the menu or release a projection. Press again from the home screen to put the device away. |
 | Alt + 1 / Alt + 2 | Show metrics / toggle local CSV capture |
@@ -48,6 +51,8 @@ The five GBA profiles include English Ruby and Sapphire revisions and specific B
 Use the physical Cobblemon PC for storage. For a first transfer, return to the game map with in-game menus closed. Move one supported item, wait for confirmation, then check the result on both sides. A busy game can delay writes. Do not force-close the game during a pending transfer.
 
 ## What has been tested
+
+The Beta 1 JAR was opened on Windows x64 with Fabric Loader 0.18.6, Fabric API 0.116.10 and Cobblemon 1.8.4. The screenshot checks used an empty library, a test frame for projection and sample stacks for the bag UI. These checks do not establish transfer compatibility for every game.
 
 The development series includes local testing of five GBA, seven DS and eight 3DS profiles. Test coverage varies by title and version. The 0.0.25 checks focused on Moon 1.2, including party recovery, a held item, bag transfers, renderer switching and a restart with the same party. Ultra Sun previously showed a black screen during a visual check and remains under investigation.
 

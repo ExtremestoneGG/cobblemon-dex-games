@@ -36,7 +36,7 @@ foreach($entry in 'LICENSE.TXT','THIRD-PARTY-NOTICES.TXT'){
     Copy-Item -LiteralPath "$nuget/microsoft.netcore.app.runtime.win-x64/$runtime/$entry" -Destination "$notices/dotnet-$entry" -Force
 }
 foreach($f in $inputs){Copy-Item -LiteralPath $f -Destination $notices -Force}
-foreach($f in 'mgba','desmume','pkhex','azahar','GPL-3.0-only'){ Copy-Item -LiteralPath "tools/licenses/$f.txt" -Destination $notices -Force }
+foreach($f in 'mgba','desmume','pkhex','azahar','GPL-3.0-only','dependencies'){ Copy-Item -LiteralPath "tools/licenses/$f.txt" -Destination $notices -Force }
 foreach($f in 'azahar-dex.inc','azahar-dex.md','azahar-vk.inc','azahar-video.mjs'){Copy-Item -LiteralPath "tools/$f" -Destination $notices -Force}
 Copy-Item -LiteralPath 'LICENSE' -Destination "$notices/LICENSE.txt" -Force
 Copy-Item -LiteralPath 'THIRD_PARTY.md' -Destination "$notices/THIRD_PARTY.md" -Force

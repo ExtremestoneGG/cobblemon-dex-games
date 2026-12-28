@@ -33,8 +33,8 @@ final class DexDsMenu extends DeviceMenu {
         if(help){
             ui.tile(8,199,240,146,ui.card);
             ui.text("CONTROLS",18,208,ink,2);
-            String[] lines={"WASD  MOVE        E/Q  X/Y","Z/X   A/B         1/3  L/R","ENTER START       TAB  SELECT",
-                    "LEFT TOUCH    MIDDLE A    RIGHT B","WHEEL ZOOM       SHIFT+WHEEL ANGLE","P  POKEDEX        ESC BACK"};
+            String[] lines={"WASD  MOVE        E/Q  X/Y","C/X   A/B         1/3  L/R","ENTER START   TAB SELECT IN HAND",
+                    "LEFT TOUCH    MIDDLE A    RIGHT B","WHEEL ZOOM       SHIFT+WHEEL ANGLE","Z 2X   P POKEDEX   ESC BACK"};
             for(int i=0;i<lines.length;i++)ui.text(lines[i],18,235+17*i,ink);
             ui.button(HELP,8,351,240,26,"BACK",true);return;
         }

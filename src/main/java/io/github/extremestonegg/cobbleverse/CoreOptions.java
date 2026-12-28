@@ -23,7 +23,7 @@ final class CoreOptions {
         return new Choice(key,name,help,values.split("\\|"),text.split("\\|"),false);
     }
     static Choice toggle(String key,String name,String help,boolean on){
-        return option(key,name,help,on?"enabled|disabled":"disabled|enabled",on?"Ligado|Desligado":"Desligado|Ligado");
+        return option(key,name,help,on?"enabled|disabled":"disabled|enabled",on?"On|Off":"Off|On");
     }
     private static final Choice[] GBA={
         option("color_correction","Correção de cor","Simula as cores da tela original no mGBA. É independente do filtro da tela do Minecraft.",

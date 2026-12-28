@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0-beta.1 · Beta 1
+
+First downloadable Windows x64 build of Cobblemon: Dex Games. This is a prerelease for local testing.
+
+- Bundled the mGBA, DeSmuME and patched Azahar engines, the JNI bridge and the self-contained save adapter in one Fabric JAR. Minecraft, Fabric API and Cobblemon remain separate.
+- Corrected the DexDS help panel. C sends A, X sends B and Z toggles fast mode. Updated English text in the control overlay, bag messages and engine settings.
+- Added an illustrated guide to projection, handheld controls, 48 Creative console variants, 20 campaign bags and the seen/caught distinction.
+- Published source links, build checks, component notices and checksums alongside the release.
+
+See the [compatibility notes](docs/PLAY.md) before upgrading. Keep a backup of the entire profile and test on a copy first.
+
 ## 0.0.25-alpha
 
 First public source snapshot. The development history and local test profiles remain private.
