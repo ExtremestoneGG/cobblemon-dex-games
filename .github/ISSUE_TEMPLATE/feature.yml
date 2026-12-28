@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to a handheld or integration.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: How should it work?
+      description: Include the device and what should happen to the player's progress.
+    validations:
+      required: true

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "cobblegames",
+  "provides": [
+    "cobbleverse"
+  ],
+  "version": "${version}",
+  "name": "Cobblemon: Dex Games",
+  "description": "Play locally imported games on three handhelds in Minecraft and connect supported parties, storage and bags to Cobblemon.",
+  "environment": "*",
+  "mixins": [
+    {
+      "config": "cobblegames.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "entrypoints": {
+    "main": [
+      "io.github.extremestonegg.cobbleverse.ProjectionServer"
+    ],
+    "client": [
+      "io.github.extremestonegg.cobbleverse.CobbleverseClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "cobblemon": "*"
+  },
+  "license": "MIT AND GPL-3.0-or-later AND GPL-2.0-or-later AND CC0-1.0",
+  "authors": [
+    "ExtremestoneGG"
+  ],
+  "contact": {
+    "sources": "https://github.com/ExtremestoneGG/cobblemon-dex-games",
+    "issues": "https://github.com/ExtremestoneGG/cobblemon-dex-games/issues"
+  }
+}

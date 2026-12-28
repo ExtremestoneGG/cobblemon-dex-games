@@ -1,0 +1,42 @@
+{
+  "portable.open": {
+    "sounds": [
+      "cobblegames:portable/open"
+    ]
+  },
+  "portable.back": {
+    "sounds": [
+      "cobblegames:portable/back"
+    ]
+  },
+  "portable.tick": {
+    "sounds": [
+      "cobblegames:portable/tick"
+    ]
+  },
+  "portable.select": {
+    "sounds": [
+      "cobblegames:portable/select"
+    ]
+  },
+  "portable.confirmation": {
+    "sounds": [
+      "cobblegames:portable/confirmation"
+    ]
+  },
+  "portable.switch": {
+    "sounds": [
+      "cobblegames:portable/switch"
+    ]
+  },
+  "portable.error": {
+    "sounds": [
+      "cobblegames:portable/error"
+    ]
+  },
+  "portable.close": {
+    "sounds": [
+      "cobblegames:portable/close"
+    ]
+  }
+}

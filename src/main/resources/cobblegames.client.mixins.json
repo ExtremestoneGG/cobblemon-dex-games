@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "io.github.extremestonegg.cobbleverse.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["KeyboardMixin", "UseMixin", "MouseAccess", "VanillaAim", "DexboyHands", "DexboyHud", "DexboyPose", "ImageAccess", "DeviceIcon"],
+  "injectors": { "defaultRequire": 1 }
+}

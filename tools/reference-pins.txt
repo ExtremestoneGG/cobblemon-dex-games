@@ -1,0 +1,6 @@
+static final String GBA_HASH = "dd729c90fc30688b220b8ddbc1fbfa6d51d07c8548bb948fc27f59126c62fd84";
+static final int GBA_SIZE = 3046485;
+static final String DS_HASH = "5157f86f7b8a515e60c5d2db6c9dea501cc9ef22de846ad8fd570d913db4e98c";
+static final int DS_SIZE = 5588480;
+static final String CTR_HASH = "35247fce4528a5cbfb2d41f8163b8530647bcabb3dc2bc64b3e0c0c0f9b9f58d";
+static final int CTR_SIZE = 24324608;

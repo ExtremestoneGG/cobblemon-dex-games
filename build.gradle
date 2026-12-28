@@ -1,0 +1,105 @@
+import java.security.MessageDigest
+plugins {
+    id 'fabric-loom' version '1.7.4'
+}
+group = 'io.github.extremestonegg'
+version = '0.0.25-alpha'
+base { archivesName = 'dexgames' }
+repositories {
+    mavenCentral()
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.17.2'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.10+1.21.1'
+    modCompileOnly 'maven.modrinth:MdwFAVRL:PdOzYHKU'
+    // Cobblemon supplies Kotlin at runtime. Its storage API exposes Kotlin collection markers.
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.2.20'
+}
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+// Anyone compiling the upstream cores will get different hashes across toolchains.
+// Pin those exact local files into Java constants before they enter the archive.
+def coreDir = file(System.getenv('DEXGAMES_CORES') ?: 'build/local-cores')
+def coreNames = [GBA:'mgba_libretro.dll', DS:'desmume_libretro.dll', CTR:'azahar_dex25.dll']
+def sourceBuilt = project.hasProperty('sourceBuilt') && !project.hasProperty('verificationOnly')
+def pinDir = layout.buildDirectory.dir('generated/sources/cores')
+def manifestFile = layout.buildDirectory.file('verified-cores.json')
+def pins = tasks.register('generateCorePins') {
+    inputs.property('sourceBuilt', sourceBuilt)
+    if (sourceBuilt) inputs.files(coreNames.values().collect { new File(coreDir,it) })
+    outputs.dir(pinDir)
+    outputs.file(manifestFile)
+    doLast {
+        def dir = pinDir.get().asFile
+        dir.mkdirs()
+        def fields = []
+        def hashes = [:]
+        if (sourceBuilt) {
+            coreNames.each { key, name ->
+                def lib = new File(coreDir,name)
+                def bytes = lib.bytes
+                if (bytes.length < 4096 || bytes[0]!=77 || bytes[1]!=90) throw new GradleException("Invalid core: $name")
+                def hash = MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+                hashes[name] = hash
+                fields << "static final String ${key}_HASH = \"${hash}\";"
+                fields << "static final int ${key}_SIZE = ${bytes.length};"
+            }
+        }
+        manifestFile.get().asFile.text = groovy.json.JsonOutput.toJson(hashes)
+        new File(dir, 'CorePins.java').text = 'package io.github.extremestonegg.cobbleverse;\nfinal class CorePins {\n' +
+            (sourceBuilt ? fields.join('\n') : file('tools/reference-pins.txt').text) + '\n}\n'
+    }
+    inputs.file('tools/reference-pins.txt')
+}
+sourceSets.main.java.srcDir(pinDir)
+tasks.named('compileJava') { dependsOn pins }
+def engines = tasks.register('prepareEngines', Exec) {
+    dependsOn pins
+    inputs.file(manifestFile)
+    inputs.files('tools/kit.ps1','tools/kit.md','tools/BlackLink/Program.cs','tools/BlackLink/GbaInventory.cs',
+            'tools/BlackLink/CobbleGames.Black.csproj','tools/BlackLink/packages.lock.json')
+    inputs.dir('tools/licenses')
+    inputs.files('tools/azahar-dex.inc','tools/azahar-dex.md','tools/azahar-vk.inc','tools/azahar-video.mjs')
+    inputs.files('LICENSE','THIRD_PARTY.md')
+    inputs.files(coreNames.values().collect { new File(coreDir, it) })
+    environment 'DEXGAMES_CORES', coreDir.absolutePath
+    outputs.dir(layout.buildDirectory.dir('engines'))
+    commandLine 'powershell.exe','-NoProfile','-File','tools/kit.ps1'
+}
+processResources {
+    if (!project.hasProperty('verificationOnly')) dependsOn engines
+    if (!project.hasProperty('verificationOnly')) from(layout.buildDirectory.dir('engines')) {
+        include 'native/dexgames/win-x64/mgba_libretro.dll','native/dexgames/win-x64/desmume_libretro.dll',
+                'native/dexgames/win-x64/azahar_dex25.dll','META-INF/dexgames/azahar-*',
+                'native/dexgames/win-x64/CobbleGames.Black.exe','native/dexgames/win-x64/CobbleGames.Black.exe.sha256',
+                'META-INF/dexgames/*.txt','META-INF/dexgames/*.TXT','META-INF/dexgames/README.md','META-INF/dexgames/THIRD_PARTY.md',
+                'META-INF/dexgames/CobbleGames.Black.csproj','META-INF/dexgames/Program.cs','META-INF/dexgames/GbaInventory.cs','META-INF/dexgames/packages.lock.json'
+    }
+    from(layout.buildDirectory.dir('jni')) { include 'native/cobbleverse_native.dll', 'native/libcobbleverse_native.so' }
+    if (!project.hasProperty('verificationOnly')) {
+        inputs.file(layout.buildDirectory.file('jni/native/cobbleverse_native.dll'))
+    }
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+
+if (project.hasProperty('verificationOnly')) {
+    tasks.named('remapJar') { doFirst { throw new GradleException('Verification builds cannot produce a playable JAR. Run check instead.') } }
+}
+
+// These checks use synthetic inputs only. User ROMs are never needed by Gradle or CI.
+['LinkRoomTest', 'CtrNotebookTest', 'EngineSettingsTest', 'DirectionPadTest', 'GameProfileTest', 'RomLibraryTest', 'GbaAudioTest', 'NativeBridgeTest', 'ViewerFrameTest', 'DisplayMeshTest', 'EmeraldSaveTest', 'BagLedgerTest', 'GbaBagTest'].each { suite ->
+    def task = tasks.register("check${suite}", JavaExec) {
+        dependsOn testClasses
+        classpath = files(sourceSets.test.output, sourceSets.main.output)
+        mainClass = "io.github.extremestonegg.cobbleverse.${suite}"
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+        jvmArgs '-Dfile.encoding=UTF-8'
+    }
+    check.dependsOn task
+}
