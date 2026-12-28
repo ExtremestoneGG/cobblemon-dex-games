@@ -10,7 +10,7 @@ const files = git('ls-files', '--stage', '-z').toString().split('\0').filter(Boo
 const allowed = [
   /^(?:README\.md|THIRD_PARTY\.md|LICENSE(?:\.md)?|CHANGELOG\.md|CONTRIBUTING\.md|SECURITY\.md|\.gitignore|\.gitattributes|build\.gradle|gradle\.properties|settings\.gradle)$/,
   /^\.github\/(?:workflows\/[\w-]+\.ya?ml|ISSUE_TEMPLATE\/[\w-]+\.(?:ya?ml|md)|[\w-]+\.md)$/,
-  /^(?:docs\/[\w/-]+\.md|docs\/images\/(?:dexboy|dexds|dex3ds|yellow-dexboy|blue-dexds|purple-dex3ds|creative-(?:dexboy|dexds|dex3ds|bags)|bag-(?:emerald|black|moon)|controls-(?:ds|3ds)|engine-(?:gba|ds|3ds)|azahar|floating-display)\.png|scripts\/[\w-]+\.(?:ps1|mjs|sh))$/,
+  /^(?:docs\/[\w/-]+\.md|docs\/images\/(?:dex-island|dexboy|dexds|dex3ds|yellow-dexboy|blue-dexds|purple-dex3ds|creative-(?:dexboy|dexds|dex3ds|bags)|bag-(?:emerald|black|moon)|controls-(?:ds|3ds)|engine-(?:gba|ds|3ds)|azahar|floating-display)\.png|scripts\/[\w-]+\.(?:ps1|mjs|sh))$/,
   /^native\/(?:Cargo\.(?:toml|lock)|src\/[\w/-]+\.rs)$/,
   /^src\/(?:main|test)\/java\/[\w/-]+\.java$/,
   /^src\/main\/resources\/(?:[\w.-]+\.json|data\/cobblegames\/recipe\/console_dye\.json|assets\/cobblegames\/[\w./-]+\.(?:json|png|ogg|txt))$/,

@@ -1,4 +1,5 @@
 <div align="center">
+  <a href="docs/images/dex-island.png"><img src="docs/images/dex-island.png" width="456" alt="Dex Games pixel art with a floating island and a waterfall spilling from a red handheld"></a>
   <h1>Cobblemon: Dex Games</h1>
   <p>Play on a handheld, or leave the screen floating in your Minecraft world.</p>
   <p>
@@ -115,6 +116,8 @@ Open **My games → Engines**. Select the device, adjust the settings and choose
 The Git tree contains code, original artwork, documentation and credited sound effects. Prebuilt files are separate [release downloads](https://github.com/ExtremestoneGG/cobblemon-dex-games/releases). **Download ZIP** gives you source code. [Build instructions](docs/BUILD.md) cover the engines and the mod. [Source checks](.github/workflows/verify.yml) run without games.
 
 **AI disclosure.** ExtremestoneGG developed Dex Games with AI assistance, including OpenAI Codex, for implementation, diagnostics, testing, artwork tooling and documentation.
+
+The [Dex Games logo](docs/images/dex-island.png) is drawn on a 228 × 108 pixel grid. Rebuild it with [the Node.js script](scripts/wordmark.mjs) and no external fonts or image libraries.
 
 The independent code uses the [MIT license](LICENSE). The combined JAR includes components with separate license terms. See [credits, source links and notices](THIRD_PARTY.md) before redistributing it.
 
